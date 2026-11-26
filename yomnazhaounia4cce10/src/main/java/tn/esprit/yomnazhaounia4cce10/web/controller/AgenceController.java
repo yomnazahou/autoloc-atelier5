@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.yomnazhaounia4cce10.Service.IAgenceService;
@@ -65,7 +66,7 @@ public class AgenceController {
     })
     @PutMapping("/{id}")
     public Agence update(@Parameter(description = "Identifiant de l'agence") @PathVariable Long id,
-                      @RequestBody Agence agence) {
+                         @RequestBody Agence agence) {
         return agenceService.update(id, agence);
     }
 
@@ -78,5 +79,34 @@ public class AgenceController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@Parameter(description = "Identifiant de l'agence") @PathVariable Long id) {
         agenceService.deleteById(id);
+    }
+
+    @Operation(summary = "Rechercher des agences par nom")
+    @ApiResponse(responseCode = "200", description = "Liste des agences portant ce nom")
+    @GetMapping("/search/nom")
+    public List<Agence> getByNom(@Parameter(description = "Nom de l'agence") @RequestParam String nom) {
+        return agenceService.getByfindByNom(nom);
+    }
+
+    @Operation(summary = "Consulter une agence par son nom")
+    @ApiResponse(responseCode = "200", description = "Agence trouvée")
+    @GetMapping("/search/name")
+    public Agence findByName(@Parameter(description = "Nom de l'agence") @RequestParam String name) {
+        return agenceService.findByName(name);
+    }
+
+    @Operation(summary = "Rechercher des agences par ville")
+    @ApiResponse(responseCode = "200", description = "Liste des agences de cette ville")
+    @GetMapping("/search/ville")
+    public List<Agence> findByVille(@Parameter(description = "Ville") @RequestParam String ville) {
+        return agenceService.findByVilleAndAdresse(ville);
+    }
+
+    @Operation(summary = "Rechercher des agences par ville et adresse")
+    @ApiResponse(responseCode = "200", description = "Liste des agences correspondantes")
+    @GetMapping("/search/ville-adresse")
+    public List<Agence> getByVilleAndAdresse(@Parameter(description = "Ville") @RequestParam String ville,
+                                             @Parameter(description = "Adresse") @RequestParam String adresse) {
+        return agenceService.getByVilleAndAdresse(ville, adresse);
     }
 }

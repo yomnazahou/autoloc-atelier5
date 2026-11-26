@@ -54,6 +54,26 @@ public class AgenceServicesImlp implements IAgenceService {
         return agenceRepository.save(existante);
     }
 
+    @Override
+    public List<Agence> getByfindByNom(String nom) {
+        return agenceRepository.findAllByNom(nom);
+    }
+
+    @Override
+    public List<Agence> findByVilleAndAdresse(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> getByVilleAndAdresse(String ville, String adresse) {
+        return agenceRepository.getByVilleAndAdresse(ville, adresse);
+    }
+
+    @Override
+    public Agence findByName(String name) {
+        return agenceRepository.findByNom(name);
+    }
+
     private void verifier(Agence agence) {
         if (agence.getNom() == null || agence.getNom().isBlank()) {
             throw new IllegalArgumentException("Le nom de l'agence est obligatoire");

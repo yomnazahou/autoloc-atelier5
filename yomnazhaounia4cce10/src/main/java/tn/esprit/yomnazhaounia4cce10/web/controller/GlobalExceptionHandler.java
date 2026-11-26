@@ -3,6 +3,7 @@ package tn.esprit.yomnazhaounia4cce10.web.controller;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import tn.esprit.yomnazhaounia4cce10.exception.ResourceNotFoundException;
@@ -22,6 +23,21 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Map<String, Object>> handleBadRequest(IllegalArgumentException ex) {
         return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
+    // Validation Bean Validation (@Valid) : une entrée par champ invalide
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex) {
+        Map<String, String> erreurs = new LinkedHashMap<>();
+        ex.getBindingResult().getFieldErrors()
+                .forEach(e -> erreurs.put(e.getField(), e.getDefaultMessage()));
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("statut", HttpStatus.BAD_REQUEST.value());
+        body.put("message", "Données invalides");
+        body.put("erreurs", erreurs);
+        body.put("horodatage", LocalDateTime.now().toString());
+        return ResponseEntity.badRequest().body(body);
     }
 
     // Ex. suppression d'une agence encore référencée par des véhicules (clé étrangère)

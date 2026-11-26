@@ -10,4 +10,10 @@ public interface IAgenceService {
     List<Agence> findAll();
     void deleteById(long id);
     Agence update(long id, Agence agence);
+    List<Agence> getByfindByNom(String name);
+    List<Agence> findByVilleAndAdresse(String ville);
+
+    List<Agence> getByVilleAndAdresse(String ville, String adresse);
+
+    Agence findByName(String name);
 }
